@@ -2,9 +2,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "nopayloaddb-helm-charts.fullname" . }}
+  name: {{ include "nopayloaddb.fullname" . }}
   labels:
-    {{- include "nopayloaddb-helm-charts.labels" . | nindent 4 }}
+    {{- include "nopayloaddb.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
@@ -35,7 +35,7 @@ spec:
             {{- end }}
             backend:
               service:
-                name: {{ include "nopayloaddb-helm-charts.fullname" $ }}
+                name: {{ include "nopayloaddb.fullname" $ }}
                 port:
                   number: {{ $.Values.service.port }}
           {{- end }}

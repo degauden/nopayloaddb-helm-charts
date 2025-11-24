@@ -2,14 +2,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "nopayloaddb-helm-charts.fullname" . }}
+  name: {{ include "nopayloaddb.fullname" . }}
   labels:
-    {{- include "nopayloaddb-helm-charts.labels" . | nindent 4 }}
+    {{- include "nopayloaddb.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ include "nopayloaddb-helm-charts.fullname" . }}
+    name: {{ include "nopayloaddb.fullname" . }}
   minReplicas: {{ .Values.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:
